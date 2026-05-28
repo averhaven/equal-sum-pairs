@@ -1,4 +1,4 @@
-"""Core algorithm for finding and formatting pairs with equal sums.
+"""Core algorithm for finding pairs with equal sums.
 
 Complexity
 ----------
@@ -60,45 +60,3 @@ def find_equal_sum_pairs(numbers: list[int]) -> EqualSumGroups:
     }
 
 
-def format_groups(groups: EqualSumGroups) -> str:
-    """Render equal-sum groups into the spec output format.
-
-    Each line has the form::
-
-        Pairs : ( a, b) ( c, d) have sum : N
-
-    An empty mapping returns an empty string.
-
-    Parameters
-    ----------
-    groups:
-        Mapping returned by :func:`find_equal_sum_pairs`.
-
-    Returns
-    -------
-    A newline-joined string, one line per sum group.
-    """
-    lines: list[str] = []
-    for total, pairs in groups.items():
-        pairs_str = " ".join(f"( {a}, {b})" for a, b in pairs)
-        lines.append(f"Pairs : {pairs_str} have sum : {total}")
-    return "\n".join(lines)
-
-
-def equal_sum_pairs(numbers: list[int]) -> str:
-    """Find all unique pairs with equal sums and return the formatted result.
-
-    Convenience wrapper around :func:`find_equal_sum_pairs` and
-    :func:`format_groups`.
-
-    Parameters
-    ----------
-    numbers:
-        Input array of integers.
-
-    Returns
-    -------
-    A newline-joined string, one line per sum group, or an empty string if
-    no two pairs share a sum.
-    """
-    return format_groups(find_equal_sum_pairs(numbers))
