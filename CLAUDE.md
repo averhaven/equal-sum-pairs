@@ -8,12 +8,13 @@ Python coding challenge: find all unique pairs in an unsorted integer array that
 
 ```
 src/equal_sum_pairs/
-    __init__.py      # public API: equal_sum_pairs, find_equal_sum_pairs, format_groups
+    __init__.py      # public API: find_equal_sum_pairs, format_groups
     algorithm.py     # core logic
+    formatter.py     # output formatting
     __main__.py      # CLI (argparse)
 tests/
     test_algorithm.py
-    test_cli.py
+    test_cli.py      # subprocess-based end-to-end tests
 ```
 
 ## Commands

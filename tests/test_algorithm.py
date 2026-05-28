@@ -1,8 +1,8 @@
-"""Tests for the equal-sum-pairs algorithm and formatter."""
+"""Tests for the equal-sum-pairs algorithm."""
 
 import pytest
 
-from equal_sum_pairs import equal_sum_pairs, find_equal_sum_pairs, format_groups
+from equal_sum_pairs import find_equal_sum_pairs, format_groups
 
 # ---------------------------------------------------------------------------
 # Spec fixtures
@@ -40,7 +40,6 @@ EXPECTED_OUTPUT_2 = "Pairs : ( 4, 86) ( 23, 67) have sum : 90"
 def test_output_matches_spec(numbers: list[int], expected: str) -> None:
     """Both provided examples must produce exactly the documented output."""
     assert format_groups(find_equal_sum_pairs(numbers)) == expected
-    assert equal_sum_pairs(numbers) == expected  # convenience wrapper agrees
 
 
 # ---------------------------------------------------------------------------
@@ -59,10 +58,6 @@ def test_single_element() -> None:
 def test_two_elements_only_one_pair() -> None:
     # One pair cannot equal itself, so no output.
     assert find_equal_sum_pairs([1, 2]) == {}
-
-
-def test_format_groups_empty() -> None:
-    assert format_groups({}) == ""
 
 
 # ---------------------------------------------------------------------------

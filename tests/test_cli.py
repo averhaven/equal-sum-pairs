@@ -1,8 +1,10 @@
-"""Tests for the __main__ CLI entry point."""
+"""End-to-end tests for the equal_sum_pairs CLI."""
 
-import pytest
+import subprocess
+import sys
 
-from equal_sum_pairs.__main__ import main
+EXAMPLE_1 = ["6", "4", "12", "10", "22", "54", "32", "42", "21", "11"]
+EXAMPLE_2 = ["4", "23", "65", "67", "24", "12", "86"]
 
 EXPECTED_EXAMPLE_1 = (
     "Pairs : ( 4, 12) ( 6, 10) have sum : 16\n"
@@ -15,34 +17,39 @@ EXPECTED_EXAMPLE_1 = (
 )
 
 
-def test_cli_example_1(capsys) -> None:
-    rc = main(["6", "4", "12", "10", "22", "54", "32", "42", "21", "11"])
-    assert rc == 0
-    assert capsys.readouterr().out.rstrip("\n") == EXPECTED_EXAMPLE_1
+def run(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-m", "equal_sum_pairs", *args],
+        capture_output=True,
+        text=True,
+    )
 
 
-def test_cli_example_2(capsys) -> None:
-    rc = main(["4", "23", "65", "67", "24", "12", "86"])
-    assert rc == 0
-    expected = "Pairs : ( 4, 86) ( 23, 67) have sum : 90"
-    assert capsys.readouterr().out.rstrip("\n") == expected
+def test_cli_example_1() -> None:
+    result = run(*EXAMPLE_1)
+    assert result.returncode == 0
+    assert result.stdout.rstrip("\n") == EXPECTED_EXAMPLE_1
 
 
-def test_cli_no_args_exits_with_error(capsys) -> None:
-    with pytest.raises(SystemExit) as exc_info:
-        main([])
-    assert exc_info.value.code == 2
-    assert "usage" in capsys.readouterr().err.lower()
+def test_cli_example_2() -> None:
+    result = run(*EXAMPLE_2)
+    assert result.returncode == 0
+    assert result.stdout.rstrip("\n") == "Pairs : ( 4, 86) ( 23, 67) have sum : 90"
 
 
-def test_cli_non_integer_arg_exits_with_error(capsys) -> None:
-    with pytest.raises(SystemExit) as exc_info:
-        main(["1", "two", "3"])
-    assert exc_info.value.code == 2
-    assert "invalid int value" in capsys.readouterr().err
+def test_cli_no_args_exits_with_error() -> None:
+    result = run()
+    assert result.returncode == 2
+    assert "usage" in result.stderr.lower()
 
 
-def test_cli_no_matching_pairs_no_output(capsys) -> None:
-    rc = main(["1", "2"])
-    assert rc == 0
-    assert capsys.readouterr().out == ""
+def test_cli_non_integer_arg_exits_with_error() -> None:
+    result = run("1", "two", "3")
+    assert result.returncode == 2
+    assert "invalid int value" in result.stderr
+
+
+def test_cli_no_matching_pairs_no_output() -> None:
+    result = run("1", "2")
+    assert result.returncode == 0
+    assert result.stdout == ""

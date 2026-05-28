@@ -9,7 +9,8 @@ Usage
 import argparse
 import sys
 
-from .algorithm import equal_sum_pairs
+from .algorithm import find_equal_sum_pairs
+from .formatter import format_groups
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -36,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    result = equal_sum_pairs(args.numbers)
+    result = format_groups(find_equal_sum_pairs(args.numbers))
     if result:
         print(result)
     return 0
